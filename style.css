@@ -1,11 +1,13 @@
 :root {
-  --bg-dark: #07090a;
-  --panel-bg: rgba(10, 13, 15, 0.82);
+  --bg-dark: #060809;
+  --panel-bg: rgba(9, 12, 14, 0.84);
   --panel-border: rgba(255, 255, 255, 0.14);
   --text-main: #eef2f4;
-  --text-muted: #9aa5ad;
+  --text-muted: #98a3ab;
   --accent-red: #d91e2a;
   --accent-red-soft: rgba(217, 30, 42, 0.22);
+  --accent-cyan: #57c7e8;
+  --accent-cyan-soft: rgba(87, 199, 232, 0.18);
   --mono: "Consolas", "Courier New", monospace;
   --sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -26,7 +28,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Живой фон тепловизора */
 #flir-canvas {
   position: fixed;
   inset: 0;
@@ -55,17 +56,17 @@ body {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(circle at center, transparent 48%, rgba(0, 0, 0, 0.78) 100%);
+  background: radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.82) 100%);
 }
 
-/* HUD в стиле тепловизора AC-130 */
+/* HUD тепловизора */
 .flir-hud {
   position: fixed;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   font-family: var(--mono);
-  color: rgba(245, 248, 250, 0.76);
+  color: rgba(245, 248, 250, 0.8);
   text-shadow: 0 0 8px rgba(0, 0, 0, 0.95);
   font-size: 13px;
   letter-spacing: 0.08em;
@@ -99,20 +100,20 @@ body {
 
 .hud-bottom-left {
   position: absolute;
-  bottom: 102px;
+  bottom: 98px;
   left: 24px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   pointer-events: auto;
 }
 
 .caliber-btn {
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  color: rgba(245, 248, 250, 0.8);
+  color: rgba(245, 248, 250, 0.85);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11px;
   padding: 4px 8px;
   cursor: pointer;
   text-align: left;
@@ -126,23 +127,28 @@ body {
   background: var(--accent-red-soft);
 }
 
+.fire-trigger {
+  margin-top: 4px;
+  border-color: rgba(217, 30, 42, 0.7);
+  color: #ff9fa6;
+}
+
 .hud-bottom-center {
   position: absolute;
-  bottom: 104px;
+  bottom: 100px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .hud-bottom-right {
   position: absolute;
-  bottom: 104px;
+  bottom: 100px;
   right: 36px;
-  font-size: 14px;
+  font-size: 13px;
 }
 
-/* Красная вертикальная полоса справа как на первом референсе */
 .red-vertical-bar {
   position: fixed;
   top: 0;
@@ -160,7 +166,6 @@ body {
   pointer-events: none;
 }
 
-/* Оболочка приложения */
 .app-shell {
   position: relative;
   z-index: 3;
@@ -171,7 +176,6 @@ body {
   padding: 16px 28px 18px;
 }
 
-/* Верхняя панель */
 .topbar {
   display: flex;
   align-items: center;
@@ -179,7 +183,7 @@ body {
   gap: 16px;
   flex-wrap: wrap;
   padding: 10px 16px;
-  background: rgba(8, 10, 12, 0.78);
+  background: rgba(8, 10, 12, 0.82);
   border: 1px solid var(--panel-border);
   backdrop-filter: blur(8px);
 }
@@ -238,35 +242,31 @@ body {
   font-family: var(--mono);
   font-size: 11px;
   cursor: pointer;
-  transition: 0.2s;
 }
 
 .chip-btn:hover {
   border-color: #fff;
 }
 
-/* Основная сцена */
 .stage {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 240px;
+  grid-template-columns: 270px minmax(0, 1fr) 235px;
   gap: 20px;
   align-items: start;
-  margin: 22px 0;
+  margin: 20px 0;
 }
 
-/* Левая карточка оперативника */
+/* Левая карточка */
 .operative-card {
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
   border-left: 3px solid var(--accent-red);
   backdrop-filter: blur(8px);
-  overflow: hidden;
 }
 
 .portrait-frame {
-  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.5;
+  aspect-ratio: 4 / 4.2;
   background: #111619;
   overflow: hidden;
 }
@@ -275,18 +275,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(1.08) saturate(0.82);
-}
-
-.heli-inset {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  width: 84px;
-  height: 54px !important;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(0, 0, 0, 0.8);
+  filter: contrast(1.08) saturate(0.84);
 }
 
 .operative-meta {
@@ -317,7 +306,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .badge {
@@ -334,14 +323,36 @@ body {
   background: var(--accent-red-soft);
 }
 
-/* Центральная панель контента */
+.heli-card {
+  margin-top: 12px;
+  border-top: 1px solid var(--panel-border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.heli-card img {
+  width: 100%;
+  height: 68px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.heli-card span {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Центральная панель */
 .content-panel {
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
   backdrop-filter: blur(10px);
-  padding: 22px 24px;
-  min-height: 430px;
-  max-height: 66vh;
+  padding: 20px 24px;
+  min-height: 440px;
+  max-height: 68vh;
   overflow-y: auto;
 }
 
@@ -356,14 +367,16 @@ body {
 .section-header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--panel-border);
   padding-bottom: 10px;
   margin-bottom: 16px;
 }
 
 .section-header h2 {
-  font-size: 18px;
+  font-size: 17px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -374,94 +387,213 @@ body {
   color: var(--text-muted);
 }
 
-.dossier-block h3 {
-  font-size: 15px;
-  color: #fff;
-  margin: 16px 0 6px;
-  padding-left: 10px;
-  border-left: 2px solid var(--accent-red);
-}
-
-.dossier-block p {
-  font-size: 14px;
-  line-height: 1.65;
-  color: #dce3e8;
-  margin-bottom: 10px;
-}
-
-.episode-card {
-  margin: 10px 0;
-  padding: 12px 14px;
+/* Досье без дублирования */
+.dossier-stage-card {
+  padding: 16px 18px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid var(--accent-red);
 }
 
 .episode-title {
   font-family: var(--mono);
   font-size: 12px;
   color: #ff9aa1;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
+  letter-spacing: 0.06em;
 }
 
-/* Вооружение */
-.weapon-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 18px;
-  align-items: start;
+.dossier-stage-card p {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: #e4eaee;
+  margin-bottom: 12px;
 }
 
-.weapon-img-box {
-  border: 1px solid var(--panel-border);
-  background: rgba(0, 0, 0, 0.55);
-  padding: 12px;
-}
-
-.weapon-img-box img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-
-.node-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.sub-episode {
   margin-top: 12px;
+  padding: 11px 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.node-btn {
+.sub-episode strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #ffb2b8;
+  margin-bottom: 5px;
+}
+
+.dossier-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.mini-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--text-main);
   font-family: var(--mono);
   font-size: 11px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   cursor: pointer;
 }
 
-.node-btn.active,
-.node-btn:hover {
+.mini-btn:hover {
   border-color: var(--accent-red);
   background: var(--accent-red-soft);
 }
 
-.spec-box {
+/* Интерактивная схема снаряжения и оружия (в стиле 2-го референса) */
+.gear-schematic-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gear-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+  padding-bottom: 8px;
+}
+
+.schematic-board {
+  position: relative;
+  min-height: 360px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(87, 199, 232, 0.08) 0%, transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  grid-template-columns: 110px 1fr 110px;
+  align-items: center;
+  padding: 16px 14px;
+  gap: 10px;
+}
+
+.gear-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+  gap: 18px;
+  z-index: 2;
+}
+
+.gear-node {
+  position: relative;
+  background: rgba(10, 14, 17, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--text-main);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: center;
+}
+
+.gear-node.left::after {
+  content: "";
+  position: absolute;
+  right: -34px;
+  top: 50%;
+  width: 34px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.45);
+}
+
+.gear-node.right::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 50%;
+  width: 34px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.45);
+}
+
+.gear-node:hover,
+.gear-node.active {
+  background: var(--accent-cyan);
+  color: #041014;
+  border-color: #9be7ff;
+  box-shadow: 0 0 14px rgba(87, 199, 232, 0.55);
+}
+
+.gear-center-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.operative-wireframe {
+  width: 175px;
+  height: 245px;
+  filter: drop-shadow(0 0 8px rgba(87, 199, 232, 0.25));
+}
+
+.rifle-overlay-card {
+  width: 100%;
+  max-width: 270px;
+  background: rgba(5, 8, 10, 0.85);
+  border: 1px solid rgba(87, 199, 232, 0.35);
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.rifle-overlay-card img {
+  width: 100%;
+  height: 62px;
+  object-fit: contain;
+}
+
+.rifle-overlay-card span {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent-cyan);
+  margin-top: 4px;
+}
+
+.gear-detail-panel {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 14px;
+  border: 1px solid rgba(87, 199, 232, 0.35);
+  padding: 14px 16px;
 }
 
-.spec-box h4 {
+.gear-detail-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+}
+
+.gear-detail-panel h4 {
   font-size: 15px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-.spec-box p {
+.gear-detail-panel p {
   font-size: 13.5px;
   line-height: 1.6;
-  color: #d6dde2;
+  color: #d8e1e6;
 }
 
 /* Медкарта */
@@ -530,7 +662,7 @@ body {
   color: #d7dee3;
 }
 
-/* Правый блок заражения (как 337.000 на референсе) */
+/* Правый блок заражения */
 .quarantine-panel {
   background: var(--panel-bg);
   border: 1px solid var(--panel-border);
@@ -578,7 +710,7 @@ body {
 
 /* Нижний таймлайн */
 .timeline-bar {
-  background: rgba(8, 10, 12, 0.84);
+  background: rgba(8, 10, 12, 0.85);
   border: 1px solid var(--panel-border);
   backdrop-filter: blur(8px);
   padding: 10px 18px 14px;
@@ -736,22 +868,20 @@ body {
   font-size: 16px;
 }
 
-/* Адаптив */
 @media (max-width: 1080px) {
   .stage {
     grid-template-columns: 1fr;
   }
-
   .quarantine-panel {
     text-align: left;
   }
-
-  .weapon-layout,
   .med-grid,
   .photo-grid {
     grid-template-columns: 1fr;
   }
-
+  .schematic-board {
+    grid-template-columns: 86px 1fr 86px;
+  }
   .flir-hud {
     display: none;
   }
