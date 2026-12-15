@@ -7,20 +7,21 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Экран запуска аудио и доступа к терминалу -->
+  <!-- Экран подключения -->
   <div id="boot-overlay" class="boot-overlay">
     <div class="boot-box">
-      <div class="boot-tag">GENTEK / BLACKWATCH SECURE RELAY // DAY 10</div>
-      <h1>ТЕРМИНАЛ НАБЛЮДЕНИЯ «ЧЁРНЫЙ ДОЗОР»</h1>
+      <div class="boot-tag">GENTEK / BLACKWATCH SECURE RELAY // ORBIT ALPHA</div>
+      <h1>БОРТ AC-130 «SPECTRE» // ТЕРМИНАЛ «ЧЁРНЫЙ ДОЗОР»</h1>
       <p>
-        Канал телеметрии AC-130 активен. Для запуска акустического фона турбовинтовых
-        двигателей и доступа к личному делу оперативника подтвердите подключение.
+        Борт находится на круговой орбите над карантинной зоной Манхэттена.
+        Подключитесь для активации оптико-электронной станции (FLIR), радиоэфира
+        и огневой поддержки.
       </p>
-      <button id="enter-btn" class="btn-primary">ПОДКЛЮЧИТЬСЯ К КАНАЛУ</button>
+      <button id="enter-btn" class="btn-primary">ПОДКЛЮЧИТЬСЯ К БОРТУ</button>
     </div>
   </div>
 
-  <!-- Живой фон: тепловизор AC-130 + сетка города -->
+  <!-- Живой фон полёта AC-130 над ночным городом -->
   <canvas id="flir-canvas" aria-hidden="true"></canvas>
   <div class="scanlines" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
@@ -28,12 +29,12 @@
   <!-- HUD тепловизора AC-130 -->
   <div class="flir-hud" aria-hidden="true">
     <div class="hud-top-left">
-      <div><span id="hud-mode">WHOT</span> &nbsp; A-G &nbsp; MAN &nbsp; NARO</div>
+      <div><span id="hud-mode">WHOT</span> &nbsp; A-G &nbsp; ORBIT &nbsp; NARO</div>
       <div>RAY &nbsp; FF 30 &nbsp; LIR</div>
-      <div>BORE</div>
+      <div id="hud-radio-status">COM1: 243.0 MHz [ACTIVE]</div>
     </div>
     <div class="hud-top-right">
-      <div id="hud-hdg">183 &nbsp;&nbsp;&nbsp; 927</div>
+      <div id="hud-hdg">HDG 183 &nbsp;&nbsp; SPD 210</div>
       <div id="hud-alt">6298 AGL</div>
       <div class="hud-polarity" id="hud-pol">WHOT</div>
     </div>
@@ -41,17 +42,17 @@
       <span>N</span><span>T</span><span>S</span><span>F</span><span>Q</span><span>Z</span><span>T</span><span>G</span><span>T</span>
     </div>
     <div class="hud-bottom-left">
-      <button class="caliber-btn active" data-cal="25 mm">25 mm</button>
-      <button class="caliber-btn" data-cal="40 mm">40 mm</button>
-      <button class="caliber-btn" data-cal="105 mm">105 mm</button>
+      <button class="caliber-btn active" data-cal="25mm">25 mm GAU-12</button>
+      <button class="caliber-btn" data-cal="40mm">40 mm BOFORS</button>
+      <button class="caliber-btn" data-cal="105mm">105 mm HOWITZER</button>
+      <button id="fire-btn" class="caliber-btn fire-trigger">ОГОНЬ [LMB / SPACE]</button>
     </div>
-    <div class="hud-bottom-center">L1514 RDY</div>
+    <div class="hud-bottom-center" id="hud-weapon-status">L1514 RDY // 25mm</div>
     <div class="hud-bottom-right" id="hud-timer">00:00</div>
   </div>
 
-  <!-- Основной интерфейс в стиле тактического досье -->
+  <!-- Основной интерфейс -->
   <div class="app-shell">
-    <!-- Верхняя панель -->
     <header class="topbar">
       <div class="brand-line">
         <span class="red-pip"></span>
@@ -59,26 +60,21 @@
       </div>
       <nav class="main-nav" aria-label="Разделы досье">
         <button class="nav-btn active" data-section="dossier">ДОСЬЕ</button>
-        <button class="nav-btn" data-section="weapons">ВООРУЖЕНИЕ</button>
+        <button class="nav-btn" data-section="weapons">СНАРЯЖЕНИЕ И ОРУЖИЕ</button>
         <button class="nav-btn" data-section="medical">МЕДКАРТА</button>
         <button class="nav-btn" data-section="photos">ФОТОАРХИВ</button>
       </nav>
       <div class="utility-controls">
-        <button id="polarity-btn" class="chip-btn" title="Переключить режим тепловизора">
-          FLIR: WHOT
-        </button>
-        <button id="audio-btn" class="chip-btn" title="Звук двигателей AC-130">
-          AC-130 AUDIO: ON
-        </button>
+        <button id="polarity-btn" class="chip-btn">FLIR: WHOT</button>
+        <button id="audio-btn" class="chip-btn">COMMS & GUNS: ON</button>
       </div>
     </header>
 
-    <!-- Центральная композиция (левая карточка оперативника + правый счётчик заражения) -->
     <main class="stage">
+      <!-- Левая карточка оперативника -->
       <aside class="operative-card">
         <div class="portrait-frame">
-          <img src="hero.png" alt="Маркус Вэнс — портрет оперативника" />
-          <img src="imgheli.png.png" alt="Борт поддержки" class="heli-inset" />
+          <img src="hero.png" alt="Маркус Вэнс" />
         </div>
         <div class="operative-meta">
           <div class="code-tag">BW-UNIT // LINE OPERATIVE</div>
@@ -90,28 +86,29 @@
             <span class="badge">КАРАНТИН: МАНХЭТТЕН</span>
             <span class="badge badge-alert">ЦЕЛЬ: ЗЕВС</span>
           </div>
+          <div class="heli-card">
+            <img src="imgheli.png.png" alt="Борт поддержки" />
+            <span>БОРТ ПОДДЕРЖКИ // GRIFFIN AIR</span>
+          </div>
         </div>
       </aside>
 
-      <!-- Рабочая область выбранного раздела -->
-      <section class="content-panel" id="content-panel">
-        <!-- Сюда динамически рендерится активный раздел из script.js -->
-      </section>
+      <!-- Рабочая зона раздела -->
+      <section class="content-panel" id="content-panel"></section>
 
-      <!-- Правый блок телеметрии карантина -->
+      <!-- Правый счётчик заражения -->
       <aside class="quarantine-panel">
         <div class="q-tag">GENTEK // DX-1118 OUTBREAK</div>
         <div class="q-number">68%</div>
         <div class="q-label">ЗАРАЖЕНИЕ НАСЕЛЕНИЯ МАНХЭТТЕНА</div>
         <div class="q-day">ДЕНЬ 10 · ПЕРИМЕТР ЗАКРЫТ</div>
         <p class="q-note">
-          Мосты и транспортные коридоры перекрыты. Стандартная армейская тактика против
+          Мосты и транспортные пути перекрыты. Стандартная армейская тактика против
           мутировавших носителей даёт сбой.
         </p>
       </aside>
     </main>
 
-    <!-- Красная вертикальная полоса справа как на референсе -->
     <div class="red-vertical-bar" aria-hidden="true"></div>
 
     <!-- Нижний таймлайн -->
@@ -120,18 +117,19 @@
         <span>ХРОНОЛОГИЯ ЛИЧНОГО ДЕЛА</span>
         <span id="timeline-active-label">1970-е–1980-е · ДЕТСТВО И ВЫБОР ПУТИ</span>
       </div>
-      <div class="timeline-track" id="timeline-track">
-        <!-- Точки таймлайна генерируются скриптом -->
-      </div>
+      <div class="timeline-track" id="timeline-track"></div>
     </footer>
   </div>
 
-  <!-- Лайтбокс для просмотра фотографий -->
+  <!-- Лайтбокс для фотоархива -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
     <button id="lightbox-close" class="lightbox-close" aria-label="Закрыть">✕</button>
     <img id="lightbox-img" src="" alt="" />
     <div id="lightbox-caption" class="lightbox-caption"></div>
   </div>
+
+  <!-- Опциональный локальный аудиофайл, если закинешь ac130.mp3 в корень репозитория -->
+  <audio id="custom-radio-audio" src="ac130.mp3" loop preload="auto"></audio>
 
   <script src="script.js"></script>
 </body>
