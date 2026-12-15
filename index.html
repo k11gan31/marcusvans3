@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLACKWATCH // OP-VANCE // MANHATTAN QUARANTINE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Экран запуска аудио и доступа к терминалу -->
+  <div id="boot-overlay" class="boot-overlay">
+    <div class="boot-box">
+      <div class="boot-tag">GENTEK / BLACKWATCH SECURE RELAY // DAY 10</div>
+      <h1>ТЕРМИНАЛ НАБЛЮДЕНИЯ «ЧЁРНЫЙ ДОЗОР»</h1>
+      <p>
+        Канал телеметрии AC-130 активен. Для запуска акустического фона турбовинтовых
+        двигателей и доступа к личному делу оперативника подтвердите подключение.
+      </p>
+      <button id="enter-btn" class="btn-primary">ПОДКЛЮЧИТЬСЯ К КАНАЛУ</button>
+    </div>
+  </div>
+
+  <!-- Живой фон: тепловизор AC-130 + сетка города -->
+  <canvas id="flir-canvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- HUD тепловизора AC-130 -->
+  <div class="flir-hud" aria-hidden="true">
+    <div class="hud-top-left">
+      <div><span id="hud-mode">WHOT</span> &nbsp; A-G &nbsp; MAN &nbsp; NARO</div>
+      <div>RAY &nbsp; FF 30 &nbsp; LIR</div>
+      <div>BORE</div>
+    </div>
+    <div class="hud-top-right">
+      <div id="hud-hdg">183 &nbsp;&nbsp;&nbsp; 927</div>
+      <div id="hud-alt">6298 AGL</div>
+      <div class="hud-polarity" id="hud-pol">WHOT</div>
+    </div>
+    <div class="hud-right-rail">
+      <span>N</span><span>T</span><span>S</span><span>F</span><span>Q</span><span>Z</span><span>T</span><span>G</span><span>T</span>
+    </div>
+    <div class="hud-bottom-left">
+      <button class="caliber-btn active" data-cal="25 mm">25 mm</button>
+      <button class="caliber-btn" data-cal="40 mm">40 mm</button>
+      <button class="caliber-btn" data-cal="105 mm">105 mm</button>
+    </div>
+    <div class="hud-bottom-center">L1514 RDY</div>
+    <div class="hud-bottom-right" id="hud-timer">00:00</div>
+  </div>
+
+  <!-- Основной интерфейс в стиле тактического досье -->
+  <div class="app-shell">
+    <!-- Верхняя панель -->
+    <header class="topbar">
+      <div class="brand-line">
+        <span class="red-pip"></span>
+        <span>BLACKWATCH // GRIFFIN TF</span>
+      </div>
+      <nav class="main-nav" aria-label="Разделы досье">
+        <button class="nav-btn active" data-section="dossier">ДОСЬЕ</button>
+        <button class="nav-btn" data-section="weapons">ВООРУЖЕНИЕ</button>
+        <button class="nav-btn" data-section="medical">МЕДКАРТА</button>
+        <button class="nav-btn" data-section="photos">ФОТОАРХИВ</button>
+      </nav>
+      <div class="utility-controls">
+        <button id="polarity-btn" class="chip-btn" title="Переключить режим тепловизора">
+          FLIR: WHOT
+        </button>
+        <button id="audio-btn" class="chip-btn" title="Звук двигателей AC-130">
+          AC-130 AUDIO: ON
+        </button>
+      </div>
+    </header>
+
+    <!-- Центральная композиция (левая карточка оперативника + правый счётчик заражения) -->
+    <main class="stage">
+      <aside class="operative-card">
+        <div class="portrait-frame">
+          <img src="hero.png" alt="Маркус Вэнс — портрет оперативника" />
+          <img src="imgheli.png.png" alt="Борт поддержки" class="heli-inset" />
+        </div>
+        <div class="operative-meta">
+          <div class="code-tag">BW-UNIT // LINE OPERATIVE</div>
+          <h2 class="op-name">МАРКУС ВЭНС</h2>
+          <p class="op-role">
+            Оперативная группа «Грифон» · 75-й полк рейнджеров / 1-й SFOD-D («Дельта»)
+          </p>
+          <div class="status-badges">
+            <span class="badge">КАРАНТИН: МАНХЭТТЕН</span>
+            <span class="badge badge-alert">ЦЕЛЬ: ЗЕВС</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Рабочая область выбранного раздела -->
+      <section class="content-panel" id="content-panel">
+        <!-- Сюда динамически рендерится активный раздел из script.js -->
+      </section>
+
+      <!-- Правый блок телеметрии карантина -->
+      <aside class="quarantine-panel">
+        <div class="q-tag">GENTEK // DX-1118 OUTBREAK</div>
+        <div class="q-number">68%</div>
+        <div class="q-label">ЗАРАЖЕНИЕ НАСЕЛЕНИЯ МАНХЭТТЕНА</div>
+        <div class="q-day">ДЕНЬ 10 · ПЕРИМЕТР ЗАКРЫТ</div>
+        <p class="q-note">
+          Мосты и транспортные коридоры перекрыты. Стандартная армейская тактика против
+          мутировавших носителей даёт сбой.
+        </p>
+      </aside>
+    </main>
+
+    <!-- Красная вертикальная полоса справа как на референсе -->
+    <div class="red-vertical-bar" aria-hidden="true"></div>
+
+    <!-- Нижний таймлайн -->
+    <footer class="timeline-bar">
+      <div class="timeline-header">
+        <span>ХРОНОЛОГИЯ ЛИЧНОГО ДЕЛА</span>
+        <span id="timeline-active-label">1970-е–1980-е · ДЕТСТВО И ВЫБОР ПУТИ</span>
+      </div>
+      <div class="timeline-track" id="timeline-track">
+        <!-- Точки таймлайна генерируются скриптом -->
+      </div>
+    </footer>
+  </div>
+
+  <!-- Лайтбокс для просмотра фотографий -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Закрыть">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
